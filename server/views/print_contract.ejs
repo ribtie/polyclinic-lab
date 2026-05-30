@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Печать договора № <%= contract.contract_number %></title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 11pt; margin: 40px; color: #000; background: #fff; }
+        h1 { text-align: center; font-size: 14pt; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; font-size: 13px; }
+        th { background-color: #f8f9fa; text-align: center; }
+        .align-right { text-align: right; }
+        @media print {
+            body { margin: 1.5cm; }
+            button, .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <% 
+        const formatDate = (dateString) => {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU');
+        };
+    %>
+
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h1>ДОГОВОР № <%= contract.contract_number %></h1>
+        <div style="color: #666;">оказания медицинских услуг</div>
+        <div style="margin-top: 8px;"><strong>Дата:</strong> <%= formatDate(contract.date) %></div>
+    </div>
+    
+    <div style="margin-bottom: 20px; line-height: 1.6;">
+        <p><strong>Исполнитель:</strong> <%= contract.doctor_last %> <%= contract.doctor_first %><br/>
+        <span style="color: #666;"><%= contract.doctor_position || 'Врач' %> | <%= contract.doctor_phone || '—' %></span></p>
+        
+        <p><strong>Заказчик (Пациент):</strong> <%= contract.patient_last %> <%= contract.patient_first %><br/>
+        <span style="color: #666;"><%= contract.passport || '—' %> | <%= contract.phone || '—' %></span></p>
+    </div>
+
+    <h4>Оказанные услуги:</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Услуга</th>
+                <th style="text-align: center; width: 80px;">Кол-во</th>
+                <th style="text-align: right; width: 100px;">Цена</th>
+                <th style="text-align: right; width: 100px;">Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% services.forEach(function(svc) { %>
+                <tr>
+                    <td><%= svc.service_name %></td>
+                    <td style="text-align: center;"><%= svc.quantity %></td>
+                    <td class="align-right"><%= Number(svc.price_at_moment).toLocaleString('ru-RU') %> ₽</td>
+                    <td class="align-right" style="font-weight: 500;"><%= Number(svc.total).toLocaleString('ru-RU') %> ₽</td>
+                </tr>
+            <% }); %>
+        </tbody>
+        <tfoot>
+            <tr style="background: #e9ecef; font-weight: bold;">
+                <td colspan="3" style="text-align: right;">Итого:</td>
+                <td class="align-right"><%= Number(totalPrice).toLocaleString('ru-RU') %> ₽</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div style="margin-top: 40px; display: flex; justify-content: space-between; line-height: 1.6;">
+        <div style="width: 45%;">
+            <div style="border-top: 1px solid #333; padding-top: 4px; font-weight: bold;">Исполнитель</div>
+            <div style="font-size: 12px; color: #333; margin-top: 20px;">
+                _________________ / <%= contract.doctor_last %> <%= contract.doctor_first ? contract.doctor_first[0] + '.' : '' %>
+            </div>
+        </div>
+        <div style="width: 45%;">
+            <div style="border-top: 1px solid #333; padding-top: 4px; font-weight: bold;">Заказчик</div>
+            <div style="font-size: 12px; color: #333; margin-top: 20px;">
+                _________________ / <%= contract.patient_last %> <%= contract.patient_first ? contract.patient_first[0] + '.' : '' %>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
