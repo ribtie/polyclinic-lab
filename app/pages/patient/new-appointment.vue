@@ -58,9 +58,9 @@
         </div>
         
         <div style="margin-top: 12px; font-size: 12px; color: #555; display: flex; gap: 12px;">
-          <span class="legend-available">Есть места</span>
-          <span class="legend-busy">Нет мест / не работает</span>
-          <span class="legend-past">Прошлое / недоступно</span>
+          <span class="legend-available">🟩 Есть места</span>
+          <span class="legend-busy">🟥 Нет мест / не работает</span>
+          <span class="legend-past">⬜️ Прошлое / недоступно</span>
         </div>
       </div>
 
@@ -106,6 +106,7 @@
 
 <script setup lang="ts">
 const auth = useAuthStore();
+const { showToast } = useAppToast();
 const router = useRouter();
 
 onMounted(() => {
@@ -113,7 +114,7 @@ onMounted(() => {
   fetchCategories();
 });
 
-// 🔧 Универсальная функция: возвращает дату в формате "YYYY-MM-DD" без влияния часовых поясов
+//  Универсальная функция: возвращает дату в формате "YYYY-MM-DD" без влияния часовых поясов
 function toLocalDateStr(date: Date): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -143,7 +144,7 @@ const selectedDate = ref(todayStr);
 const selectedSlot = ref('');
 const reason = ref('');
 
-// 🔧 ИСПРАВЛЕНО: Добавлены недостающие переменные
+
 const appointmentType = ref('primary'); // Тип приёма (по умолчанию первичный)
 const booking = ref(false);             // Флаг загрузки кнопки
 
@@ -151,7 +152,7 @@ const loading = ref(false);
 const error = ref('');
 const success = ref('');
 
-// Навигация по месяцам (только текущий и следующий)
+
 const canPrevMonth = computed(() => {
   const d = new Date(calendarDate.value);
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -278,7 +279,7 @@ async function fetchSlots() {
 
 async function bookAppointment() {
   if (!selectedDoctor.value || !selectedDate.value || !selectedSlot.value) {
-    alert('Заполните все поля формы');
+    showToast('Заполните все поля формы', 'error');
     return;
   }
 

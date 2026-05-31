@@ -58,7 +58,9 @@ export default defineNuxtPlugin((nuxtApp) => {
 
       if (message.type === 'SESSION_REVOKED' && message.payload?.userId) {
         if (auth.user?.id === Number(message.payload.userId)) {
-          auth.logout()
+          auth.logout({
+            reason: message.payload.reason || 'Сессия завершена администратором. Войдите заново.'
+          })
         }
       }
     } catch (e) {

@@ -120,20 +120,26 @@ onMounted(() => {
   onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 })
 
-const guestLinks = computed<NavLink[]>(() => {
-  if (auth.isLoggedIn) return []
-  return [
-    { to: '/', label: 'Главная', match: (p) => p === '/' },
-    { to: '/guest/schedule', label: 'Расписание врачей', match: (p) => p.startsWith('/guest/schedule') }
-
-  ]
-})
+const pricelistLink: NavLink = {
+  to: '/guest/pricelist',
+  label: 'Прейскурант',
+  match: (p) => p.startsWith('/guest/pricelist')
+}
 
 const scheduleLink: NavLink = {
   to: '/guest/schedule',
   label: 'Расписание врачей',
   match: (p) => p.startsWith('/guest/schedule')
 }
+
+const guestLinks = computed<NavLink[]>(() => {
+  if (auth.isLoggedIn) return []
+  return [
+    { to: '/', label: 'Главная', match: (p) => p === '/' },
+    scheduleLink,
+    pricelistLink
+  ]
+})
 
 const roleLinks = computed<NavLink[]>(() => {
   const role = auth.role
@@ -142,6 +148,7 @@ const roleLinks = computed<NavLink[]>(() => {
   if (role === 'patient') {
     return [
       { to: '/patient/dashboard', label: 'Личный кабинет', match: (p) => p.startsWith('/patient/dashboard') },
+      pricelistLink
     ]
   }
 

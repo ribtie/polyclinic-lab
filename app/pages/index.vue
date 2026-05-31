@@ -53,6 +53,7 @@
 
       <div class="cta">
         <NuxtLink to="/guest/schedule" class="cta-btn cta-btn--primary">Посмотреть расписание врачей</NuxtLink>
+        <NuxtLink to="/guest/pricelist" class="cta-btn">Прейскурант услуг</NuxtLink>
         <NuxtLink v-if="!auth.isLoggedIn" to="/login" class="cta-btn">Войти в личный кабинет</NuxtLink>
         <NuxtLink v-if="!auth.isLoggedIn" to="/register" class="cta-btn">Зарегистирироваться</NuxtLink>
         <NuxtLink v-else-if="auth.role === 'patient'" to="/patient/new-appointment" class="cta-btn">Записаться на приём</NuxtLink>

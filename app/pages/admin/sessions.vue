@@ -47,6 +47,7 @@
 <script setup>
 const { formatDateTime } = useAdminFormat()
 const { errorMessage, showError } = useAdminError()
+const { confirm } = useAppConfirm()
 
 const roleLabels = {
   doctor: 'Врач',
@@ -73,7 +74,8 @@ const fetchActiveSessions = async () => {
 }
 
 const revokeSession = async (userId) => {
-  if (!confirm('Завершить сессию пользователя?')) return
+  const confirmed = await confirm('Завершить сессию пользователя?')
+  if (!confirmed) return
 
   try {
     await $fetch('/api/admin/sessions/revoke', {

@@ -35,10 +35,11 @@ export default defineEventHandler(async (event) => {
   `, [phone, cleanPassport, email]) as any;
 
   if (existing.length > 0) {
-    const dup = existing[0];
-    if (dup.phone === phone) throw createError({ statusCode: 409, message: 'Пациент с таким телефоном уже существует' });
-    if (dup.passport.replace(/\s/g, '') === cleanPassport) throw createError({ statusCode: 409, message: 'Пациент с таким паспортом уже существует' });
-    if (dup.email === email) throw createError({ statusCode: 409, message: 'Пациент с таким email уже существует' });
+    for (const dup of existing) {
+      if (dup.phone === phone) throw createError({ statusCode: 409, message: 'Пациент с таким телефоном уже существует' });
+      if (dup.passport.replace(/\s/g, '') === cleanPassport) throw createError({ statusCode: 409, message: 'Пациент с таким паспортом уже существует' });
+      if (dup.email === email) throw createError({ statusCode: 409, message: 'Пациент с таким email уже существует' });
+    }
   }
 
   // 🔧 ТРАНЗАКЦИЯ: создаём пользователя + медкарту

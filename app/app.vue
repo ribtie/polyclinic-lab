@@ -2,6 +2,8 @@
   <div class="app-shell">
     <AppHeader />
     <NuxtPage />
+    <AppToast />
+    <AppConfirmDialog />
   </div>
 </template>
 

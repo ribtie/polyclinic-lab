@@ -136,6 +136,7 @@
 
 <script setup>
 const { errorMessage, showError } = useAdminError()
+const { confirm } = useAppConfirm()
 
 const services = ref([])
 const servicesLoading = ref(false)
@@ -229,7 +230,8 @@ const updateService = async () => {
 }
 
 const deleteService = async (svc) => {
-  if (!confirm(`Удалить услугу «${svc.name}»?`)) return
+  const confirmed = await confirm(`Удалить услугу «${svc.name}»?`)
+  if (!confirmed) return
 
   try {
     await $fetch(`/api/admin/services/delete/${svc.id}`, { method: 'DELETE' })

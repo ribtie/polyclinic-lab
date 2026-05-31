@@ -14,7 +14,10 @@ export default defineEventHandler(async (event) => {
   const nitroApp = useNitroApp()
   ;(nitroApp.hooks as any).callHook('ws:broadcast', {
     type: 'SESSION_REVOKED',
-    payload: { userId }
+    payload: {
+      userId,
+      reason: 'Сессия завершена администратором. Войдите заново.'
+    }
   })
 
   return { success: true }

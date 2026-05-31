@@ -7,6 +7,7 @@ const PUBLIC_API_PREFIXES = [
   '/api/auth/check-unique',
   '/api/categories/with-doctors',
   '/api/doctors/by-category',
+  '/api/services',
   '/api/public/'
 ]
 

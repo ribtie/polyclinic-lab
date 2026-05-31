@@ -6,6 +6,10 @@
       {{ error }}
     </div>
 
+    <div v-if="logoutNotice" style="color: #856404; background-color: #fff3cd; border: 1px solid #ffeeba; padding: 12px; margin-bottom: 16px; border-radius: 4px;">
+      {{ logoutNotice }}
+    </div>
+
     <form @submit.prevent="handleLogin">
       
       <div style="margin-bottom: 12px;">
@@ -77,6 +81,7 @@ const auth = useAuthStore();
 const email = ref('');
 const password = ref('');
 const error = ref('');
+const logoutNotice = ref('');
 const loading = ref(false);
 const showPassword = ref(false);
 
@@ -86,6 +91,12 @@ const emailMessage = ref('');
 const emailTimer = ref<any>(null);
 
 onMounted(() => {
+  const reason = sessionStorage.getItem('logout_reason');
+  if (reason) {
+    logoutNotice.value = reason;
+    sessionStorage.removeItem('logout_reason');
+  }
+
   if (auth.isLoggedIn) {
     navigateTo('/');
   }

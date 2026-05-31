@@ -416,7 +416,7 @@ async function handleRegister() {
         auth.user = data;
         localStorage.setItem('clinic_user', JSON.stringify(data));
       });
-    navigateTo('/dashboard');
+    navigateTo('/patient/dashboard');
   } catch (e: any) {
     if (e.statusCode === 409) globalError.value = e.data?.message || e.statusMessage || 'Такие данные уже зарегистрированы.';
     else if (e.statusCode === 400 && e.data) globalError.value = Array.isArray(Object.values(e.data)[0]) ? Object.values(e.data)[0][0] : e.statusMessage;

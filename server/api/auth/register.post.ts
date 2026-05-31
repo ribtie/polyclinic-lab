@@ -73,11 +73,22 @@ export default defineEventHandler(async (event) => {
     ) as any;
 
     if (existingUsers.length > 0) {
-      const user = existingUsers[0];
       let field = 'данными';
-      if (user.email === email) field = 'Email';
-      else if (user.phone === phone) field = 'телефоном';
-      else if (user.passport.replace(/\s/g, '') === passport.replace(/\s/g, '')) field = 'паспортом';
+      for (const existingUser of existingUsers) {
+        if (existingUser.email === email) {
+          field = 'Email';
+          break;
+        }
+        if (existingUser.phone === phone) {
+          field = 'телефоном';
+          break;
+        }
+        const cleanPassport = passport.replace(/\s/g, '');
+        if (existingUser.passport.replace(/\s/g, '') === cleanPassport) {
+          field = 'паспортом';
+          break;
+        }
+      }
       
       throw createError({
         statusCode: 409,

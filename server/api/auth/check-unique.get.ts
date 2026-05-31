@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
         params = [searchValue];
         break;
       case 'passport':
-        sql = 'SELECT id FROM users WHERE passport = ? LIMIT 1';
+        sql = "SELECT id FROM users WHERE REPLACE(passport, ' ', '') = ? LIMIT 1";
         params = [searchValue];
         break;
     }

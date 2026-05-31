@@ -78,7 +78,7 @@
       </div>
     </div>
 
-    <!-- 📝 ФОРМА ЗАПИСИ -->
+    <!-- ФОРМА ЗАПИСИ -->
     <div v-if="selectedPatient && selectedDoctor && selectedSlot" style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1px solid #e9ecef;">
       <h3 style="margin-top: 0;">Подтверждение записи</h3>
       <p><strong>Пациент:</strong> {{ selectedPatient.last_name }} {{ selectedPatient.first_name }}</p>
@@ -140,7 +140,7 @@
       </div>
     </div>
 
-    <!-- 🔧 МОДАЛЬНОЕ ОКНО: История пациента -->
+    <!--  МОДАЛЬНОЕ ОКНО: История пациента -->
     <div v-if="showHistoryModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
       <div style="background: white; padding: 24px; border-radius: 12px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
@@ -239,7 +239,7 @@
       </div>
     </div>
 
-    <!-- 🔧 НОВОЕ: Модальное окно редактирования услуг -->
+    <!--  НОВОЕ: Модальное окно редактирования услуг -->
     <div v-if="showEditServicesModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
       <div style="background: white; padding: 24px; border-radius: 12px; max-width: 700px; width: 90%; max-height: 90vh; overflow-y: auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
@@ -521,6 +521,7 @@
 <script setup lang="ts">
 const auth = useAuthStore();
 const router = useRouter();
+const { confirm } = useAppConfirm();
 
 const positions = ref<any[]>([]);
 const doctors = ref<any[]>([]);
@@ -736,7 +737,8 @@ function closeHistoryModal() { showHistoryModal.value = false; patientHistory.va
 
 async function createContract(appointmentId: number) {
   if (!auth.user?.id) return;
-  if (!confirm('Создать договор для этого приёма?')) return;
+  const confirmed = await confirm('Создать договор для этого приёма?');
+  if (!confirmed) return;
   
   try {
     const res = await $fetch('/api/reception/contracts', {
@@ -874,7 +876,8 @@ async function saveEditedServices() {
 }
 
 async function cancelAppointment(id: number) {
-  if (!confirm('Вы уверены, что хотите отменить эту запись?')) return;
+  const confirmed = await confirm('Вы уверены, что хотите отменить эту запись?');
+  if (!confirmed) return;
   try {
     await $fetch(`/api/reception/appointments/${id}/cancel`, { method: 'PATCH' });
     openMessageModal('Запись отменена.', 'Успех', 'success');

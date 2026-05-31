@@ -31,7 +31,8 @@ const roleLabels: Record<string, string> = {
 
 const patientLinks = [
   { to: '/patient/new-appointment', label: 'Запись на приём' },
-  { to: '/patient/my-appointments', label: 'Мои записи' }
+  { to: '/patient/my-appointments', label: 'Мои записи' },
+  { to: '/guest/pricelist', label: 'Прейскурант услуг' }
 ]
 
 onMounted(() => {

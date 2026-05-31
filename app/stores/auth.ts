@@ -44,7 +44,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function logout() {
+  async function logout(options?: { reason?: string }) {
     try {
       await $fetch('/api/auth/logout', { method: 'POST' });
     } catch {
@@ -53,6 +53,11 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null;
     userCookie.value = null;
     lastActivityCookie.value = null;
+
+    if (import.meta.client && options?.reason) {
+      sessionStorage.setItem('logout_reason', options.reason);
+    }
+
     navigateTo('/login');
   }
 

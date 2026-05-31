@@ -153,6 +153,8 @@
 
 <script setup lang="ts">
 const auth = useAuthStore();
+const { showToast } = useAppToast();
+const { confirm } = useAppConfirm();
 const router = useRouter();
 
 const appointments = ref<any[]>([]);
@@ -224,7 +226,7 @@ async function viewContract(appointmentId: number) {
       query: { patientId: auth.user.id }
     });
   } catch (e: any) {
-    alert(e.data?.message || 'Ошибка загрузки договора');
+    showToast(e.data?.message || 'Ошибка загрузки договора', 'error');
     closeContractModal();
   } finally {
     contractLoading.value = false;
@@ -259,7 +261,8 @@ const pastAppointments = computed(() => {
 });
 
 async function cancelAppointment(id: number) {
-  if (!confirm('Вы уверены, что хотите отменить запись?')) return;
+  const confirmed = await confirm('Вы уверены, что хотите отменить запись?');
+  if (!confirmed) return;
   
   try {
     await $fetch(`/api/patient/appointments/${id}/cancel`, {
@@ -268,7 +271,7 @@ async function cancelAppointment(id: number) {
     });
     await fetchAppointments();
   } catch (e: any) {
-    alert(e.data?.message || 'Не удалось отменить запись');
+    showToast(e.data?.message || 'Не удалось отменить запись', 'error');
   }
 }
 </script>

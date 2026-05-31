@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware((to) => {
   const authStore = useAuthStore()
-  const publicPages = ['/', '/login', '/register', '/forbidden', '/guest/schedule']
+  const publicPages = ['/', '/login', '/register', '/forbidden', '/guest/schedule', '/guest/pricelist']
 
   if (publicPages.includes(to.path)) {
     return

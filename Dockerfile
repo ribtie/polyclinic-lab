@@ -1,4 +1,4 @@
-# Сборка Nuxt-приложения
+
 FROM node:22-bookworm-slim AS build
 
 WORKDIR /app
@@ -13,7 +13,6 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Production-образ
 FROM node:22-bookworm-slim AS runner
 
 WORKDIR /app
